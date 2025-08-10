@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;700&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none; 
+}
+
+body{
+    font-family: "Press Start 2P", system-ui;
+}
+
+h1{
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    height: 100vh;
+}
+
+#countdown{
+    padding: 35px 50px;
+    font-size: 80px;
+    border: 5px solid orangered;
+    border-radius: 5px;
+}
+
+.button-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    grid-template-areas: "start stop resume"
+                        "reset reset reset";
+
+}
+
+button{
+    padding: 5px 30px;
+    font-size: 25px;
+    border: 2px solid orangered;
+    transition: all linear 0.3s;
+    font-weight: bold;
+    background-color: white;
+
+}
+
+#start{
+    grid-area: start;
+}
+
+#stop{
+    grid-area: stop;
+}
+
+#resume{
+    grid-area: resume;
+}
+
+#reset{
+    grid-area: reset;
+    justify-self: center;
+}
+
+button:hover{
+    background-color: orangered;
+    color: white;
+    transform: translateY(-6px);
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pomodoro Timer</h1>
+        <p id="countdown">10.00</p>
+        <div class="button-wrapper">
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="resume">Resume</button>
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+    <script>
+        let startBtn = document.getElementById('start');
+        let stopBtn = document.getElementById('stop');
+        let resumeBtn = document.getElementById('resume');
+        let resetBtn = document.getElementById('reset');
+        let StartMinute = 10;
+
+        let time = StartMinute*60;
+        const countdown = document.getElementById('countdown');
+
+        let timerId = null;
+
+        function updateMinute(){
+            let minutes = Math.floor(time/60);
+            let seconds = time%60;
+            seconds = seconds < 10 ? '0'+seconds : seconds;
+            countdown.innerHTML = `${minutes}:${seconds}`;
+            if(time > 0){
+                time--;
+            }else{
+                clearInterval(timerId);
+                timerId == null;
+            }
+        }
+
+        startBtn.addEventListener('click',function(){
+            if(timerId == null){
+                timerId = setInterval(updateMinute,1000);
+            }
+        });
+
+        stopBtn.addEventListener('click',function(){
+            clearInterval(timerId);
+        });
+
+        resumeBtn.addEventListener('click',function(){
+            timerId = setInterval(updateMinute,1000);
+        });
+
+        resetBtn.addEventListener('click',function(){
+            clearInterval(timerId);
+            timerId = null;
+            time = StartMinute*60;
+            updateMinute();
+        });
+            </script>
+</body>
+</html>
